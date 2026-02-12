@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#ff9ec3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for You!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="loader">
+    <div class="spinner">🌻</div>
+    <p>Loading Suhani's Surprise...</p>
+</div>
+    <div id="animation-container"></div>
+    <div id="game-ui" class="hidden">
+    <div class="score-container">
+        <span>Score: <b id="score">0</b></span>
+    </div>
+    <h2 id="game-message" class="hidden">Get 100 Points to unlock the Gift! Avoid the black balloons 🎁</h2>
+</div>
+    <div id="night-bg">
+    <div id="stars"></div>
+    <div id="stars2"></div> </div>
+    
+    <div id="lantern-container"></div>
+   <div id="intro-overlay">
+    <div class="gift-container" onclick="startExperience()">
+        <div class="gift-lid">
+            <div class="gift-bow"></div>
+        </div>
+        <div class="gift-box">
+            <div class="gift-ribbon"></div>
+        </div>
+    </div>
+    <p class="click-hint">Tap to Open! ✨</p>
+</div>
+
+    
+    <div id="countdown-container">
+        <h1>Something special is coming...</h1>
+        <p>For a very special person.</p>
+        <div id="timer">
+            <div class="time-box"><span id="days"></span>Days</div>
+            <div class="time-box"><span id="hours"></span>Hours</div>
+            <div class="time-box"><span id="minutes"></span>Minutes</div>
+            <div class="time-box"><span id="seconds"></span>Seconds</div>
+        </div>
+    </div>
+    <div class="scroll-zone">
+    <div id="surprise-container" style="display: none;">
+        <div class="letter-frame">
+            <span class="frame-emoji top-left">🌻</span>
+    <span class="frame-emoji top-right">🎀</span>
+    <span class="frame-emoji bottom-left">🌸</span>
+    <span class="frame-emoji bottom-right">✨</span>
+        <header class="header-content">
+    <h1 id="interactive-title">Happy Birthday Suhaniii! 🌻</h1>
+    
+    <h3>
+        She is 
+        <span class="txt-type" data-wait="3000" data-words='["Smart 🧠", "A Certified 5.1 Badmosh 😈", "Funny 😂", "Beautiful ✨"]'></span>
+    </h3>
+</header>
+        
+        <main>
+            <section class="message">
+                <h2>A little note for you...</h2>
+                <p>
+                   Wishing you the most incredible birthdaayyyyy!.<b>Moj maaaro mitttaaaarrr</b>. I hope your day is filled with joy, laughter, 
+                    and everything that makes you happyyy. You deserve all the best today and always :)(Party Yaad Se dedena laadli.)
+                    <p>In the vastness of space and the chaos of time,it's a privilege to share the same orbit as <b>youuuu.</b></p>
+                <p>Can't wait to celebrate with you!</p>
+                </p>
+                <p class="signature">- Yash</p>
+            </section>
+        </div>
+            
+            <section class="cake-section">
+                <h2>Make a Wish!</h2>
+                <div class="scene-container">
+                    <div class="girl-container" id="girl">
+                        <div id="badmoshTag"class="name-tag">5'1 badmosh</div>
+                        <div class="body">
+                            <div class="arm-left"></div>
+                            <div class="dress-top"></div>
+                            <div class="dress-skirt"></div>
+                            <div class="arm-right"></div>
+                        </div>
+                        <div class="head">
+                            <div class="hair-back"></div>
+                            <div class="face">
+                                <div class="eye left">
+                                    <div class="eye-glint"></div>
+                                </div>
+                                <div class="eye right">
+                                    <div class="eye-glint"></div>
+                                </div>
+                                <div class="nose"></div>
+                                <div class="mouth"></div>
+                                <div class="blush left"></div>
+                                <div class="blush right"></div>
+                            </div>
+                            <div class="hair-front"></div>
+                            <div class="ponytail"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="cake-container">
+    <div class="cake">
+        
+        <div class="coke-can" id="myCoke">
+    <div class="coke-label">
+        Diet<br>Coke
+    </div>
+</div>
+        <div class="plate"></div>
+        
+        <div class="layer layer-bottom"></div>
+        
+        <div class="layer layer-top"></div>
+        
+        <div class="icing">
+            <div class="drip drip1"></div>
+            <div class="drip drip2"></div>
+            <div class="drip drip3"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame main-flame"></div>
+        </div>
+    </div>
+</div>
+    </div>
+            <button id="blowOutCandlesBtn">Blow Out the Candle</button>
+            </section>
+        </main>
+    </div>
+   <div class="gallery-container">
+    <div class="title wrapper">
+    <h2 class="gallery-title">
+        ~ Birthdayyy Gurllll ~
+<span class="cute-rose">🌹</span>
+    </h2>
+    </div>
+    
+    <div class="polaroid-wrapper">
+        
+        <div class="polaroid rotate-left" onmouseenter="playAudio('song1')" onmouseleave="stopAudio('song1')">
+            <img src="image1.jpg" alt="Memory 1">
+            <p>The Queen 👑</p>
+            <audio id="song1" src="song1.mp3"></audio>
+        </div>
+
+        <div class="polaroid rotate-right"onmouseenter="playAudio('song2')" onmouseleave="stopAudio('song2')">
+            <img src="image2.jpg" alt="Memory 2">
+            <p>Golden Radiance ✨</p>
+            <audio id="song2" src="song2.mp3"></audio>
+        </div>
+
+        <div class="polaroid rotate-left"onmouseenter="playAudio('song3')" onmouseleave="stopAudio('song3')">
+            <img src="image3.jpg" alt="Memory 3">
+            <p>Dreamy Aura ☁️</p>
+            <audio id="song3" src="song3.mp3"></audio>
+        </div>
+
+        <div class="polaroid rotate-right"onmouseenter="playAudio('song4')" onmouseleave="stopAudio('song4')">
+            <img src="image4.jpg" alt="Memory 4">
+            <p>Captivating Charm 🦋</p>
+            <audio id="song4" src="song4.mp3"></audio>
+        </div>
+        <div class="polaroid rotate-left"onmouseenter="playAudio('song5')" onmouseleave="stopAudio('song5')">
+            <img src="image5.jpg" alt="Memory 5">
+            <p>Ineffable Smile ✨</p>
+            <audio id="song5" src="song5.mp3"></audio>
+        </div>
+
+    </div>
+</div>
+    </div>
+    <audio id="voiceNote" src="voicenote.mp3"></audio>
+
+    <script src="script.js"></script>
+    <div id="badmoshModal" class="modal-overlay">
+    <div class="modal-box">
+        <span class="close-btn">&times;</span>
+        <div class="modal-header">
+            <h2>⚠️ WARNING DETECTED</h2>
+        </div>
+        <div class="modal-body">
+            <p><strong>Subject:</strong> Suhaniii</p>
+            <p><strong>Height:</strong> 5'1</p>
+            <p><strong>Attitude Level:</strong> 100% 🌶️</p>
+            <p><strong>Cuteness :</strong> Overloaded</p>
+            <p class="funny-note"><em>"Kuch nhi pdha."</em></p>
+        </div>
+    </div>
+</div>
+
+<div id="gift-overlay" class="hidden">
+    <div class="gift-container" id="gift-box">
+        <div class="giant-gift">🎁</div>
+        <div class="click-text">Click to Open</div>
+    </div>
+
+    <div class="letter-card hidden" id="final-letter">
+        <h2>Happy Birthday Suhani! 🌻</h2>
+        <video src="video3.mp4" controls height="300" width="300"> </video>
+        <p class="signature">- Yash</p>
+        <button onclick="closeGift()">Close</button>
+    </div>
+</div>
+</body>
+</html>
